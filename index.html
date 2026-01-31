@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComicVerse - Comics, Manga, Manhua, Manhwa & Webtoons</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2a2a72;
+            --secondary: #009ffd;
+            --accent: #ff6b6b;
+            --dark: #232528;
+            --light: #f8f9fa;
+            --manga: #ff9a3c;
+            --manhua: #6a0572;
+            --manhwa: #00b894;
+            --webtoon: #0984e3;
+            --comic: #e17055;
+            --success: #00b894;
+            --warning: #fdcb6e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-top: 80px;
+            transition: background-color 0.3s ease;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(15, 15, 26, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 30px;
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px;
+            padding-left: 45px;
+            border-radius: 30px;
+            border: 1px solid #444;
+            background-color: #1a1a2e;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-container input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(0, 159, 253, 0.2);
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0088cc;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 159, 253, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(0, 159, 253, 0.1);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 30px;
+            transition: background-color 0.3s ease;
+        }
+
+        .user-menu:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* Main Navigation */
+        .main-nav {
+            background-color: #1a1a2e;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-item {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 18px 20px;
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-bottom-color: var(--secondary);
+        }
+
+        .type-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .manga-indicator { background-color: var(--manga); }
+        .manhua-indicator { background-color: var(--manhua); }
+        .manhwa-indicator { background-color: var(--manhwa); }
+        .webtoon-indicator { background-color: var(--webtoon); }
+        .comic-indicator { background-color: var(--comic); }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: white;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background-color: var(--secondary);
+            border-radius: 3px;
+        }
+
+        .view-all {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .view-all:hover {
+            background-color: rgba(0, 159, 253, 0.1);
+            text-decoration: none;
+        }
+
+        /* Comics Grid */
+        .comics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .comic-card {
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #333;
+        }
+
+        .comic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: var(--secondary);
+        }
+
+        .comic-cover {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .comic-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .comic-card:hover .comic-cover img {
+            transform: scale(1.05);
+        }
+
+        .comic-type {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .comic-type.manga { background-color: var(--manga); }
+        .comic-type.manhua { background-color: var(--manhua); }
+        .comic-type.manhwa { background-color: var(--manhwa); }
+        .comic-type.webtoon { background-color: var(--webtoon); }
+        .comic-type.comic { background-color: var(--comic); }
+
+        .comic-info {
+            padding: 15px;
+        }
+
+        .comic-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: white;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 2.8em;
+        }
+
+        .comic-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .comic-genres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .genre-tag {
+            background-color: #2d2d44;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: #ccc;
+        }
+
+        /* Featured Banner */
+        .featured-banner {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 50px;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent 0%, rgba(0, 159, 253, 0.1) 100%);
+        }
+
+        .featured-content {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-cover {
+            flex: 0 0 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .featured-cover img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .featured-details {
+            flex: 1;
+        }
+
+        .featured-title {
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .featured-author {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .featured-description {
+            color: #ccc;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            max-height: 100px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .featured-description::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .featured-description::-webkit-scrollbar-thumb {
+            background-color: var(--secondary);
+            border-radius: 10px;
+        }
+
+        .featured-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #aaa;
+        }
+
+        .stat i {
+            color: var(--secondary);
+        }
+
+        /* Reading Progress */
+        .reading-progress {
+            background-color: #1a1a2e;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 40px;
+            border: 1px solid #333;
+        }
+
+        .progress-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .progress-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: #232538;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        .progress-item:hover {
+            background-color: #2d2d44;
+        }
+
+        .progress-item-info h4 {
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .progress-item-info p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .continue-btn {
+            padding: 8px 15px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .continue-btn:hover {
+            background-color: #0088cc;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0a14;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .comics-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+            
+            .featured-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .featured-cover {
+                flex: 0 0 auto;
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 130px;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                padding: 10px 20px;
+            }
+            
+            .search-container {
+                order: 3;
+                width: 100%;
+                max-width: 100%;
+                margin: 10px 0 0;
+            }
+            
+            .main-nav {
+                top: 130px;
+            }
+            
+            .nav-menu {
+                padding-bottom: 5px;
+            }
+            
+            .comics-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            
+            .featured-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .comics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .featured-banner {
+                padding: 20px;
+            }
+            
+            .btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Reader Modal */
+        .reader-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.97);
+            z-index: 2000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reader-header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(15, 15, 26, 0.98);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2001;
+            border-bottom: 1px solid #333;
+        }
+
+        .reader-content {
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .reader-page {
+            margin-bottom: 20px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .reader-page img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .reader-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            position: sticky;
+            bottom: 0;
+            z-index: 2001;
+        }
+
+        .close-reader {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .close-reader:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--secondary);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>ComicVerse</span>
+            </a>
+            
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search for comics, manga, manhwa...">
+            </div>
+            
+            <div class="user-actions">
+                <button class="btn btn-outline" id="uploadBtn">
+                    <i class="fas fa-upload"></i> Upload
+                </button>
+                <div class="user-menu" id="userMenu">
+                    <div class="avatar" id="userAvatar">JS</div>
+                    <span id="userName">John Smith</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-filter="all">
+                        <span class="type-indicator webtoon-indicator"></span>
+                        All
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-filter="manga">
+                        <span class="type-indicator manga-indicator"></span>
+                        Manga
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-filter="manhwa">
+                        <span class="type-indicator manhwa-indicator"></span>
+                        Manhwa
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-filter="manhua">
+                        <span class="type-indicator manhua-indicator"></span>
+                        Manhua
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-filter="webtoon">
+                        <span class="type-indicator webtoon-indicator"></span>
+                        Webtoon
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-filter="comic">
+                        <span class="type-indicator comic-indicator"></span>
+                        Comics
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-sort="popular">
+                        <i class="fas fa-fire"></i> Popular
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-sort="recent">
+                        <i class="fas fa-history"></i> Recently Updated
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" id="libraryBtn">
+                        <i class="fas fa-bookmark"></i> Library
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Featured Banner -->
+        <div class="featured-banner" id="featuredBanner">
+            <div class="featured-content">
+                <div class="featured-cover">
+                    <img src="https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Solo Leveling" id="featuredImage">
+                </div>
+                <div class="featured-details">
+                    <div class="comic-type manhwa" id="featuredType">Manhwa</div>
+                    <h1 class="featured-title" id="featuredTitle">Solo Leveling</h1>
+                    <p class="featured-author" id="featuredAuthor">By Chugong, Dubu (Redice Studio)</p>
+                    <p class="featured-description" id="featuredDescription">In a world where hunters battle monsters from gates to dungeons, Sung Jin-Woo is the weakest of them all. But after a near-death experience in a hidden dungeon, he gains a mysterious power that allows him to level up. Follow his journey from the weakest hunter to the strongest.</p>
+                    
+                    <div class="featured-stats">
+                        <div class="stat">
+                            <i class="fas fa-star"></i>
+                            <span id="featuredRating">4.9/5 (245k ratings)</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-eye"></i>
+                            <span id="featuredViews">12.5M reads</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-list-ol"></i>
+                            <span id="featuredChapters">179 Chapters</span>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="startReadingBtn">
+                        <i class="fas fa-play"></i> Start Reading
+                    </button>
+                    <button class="btn btn-outline" id="bookmarkBtn">
+                        <i class="fas fa-bookmark"></i> <span id="bookmarkText">Add to Library</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reading Progress -->
+        <div class="reading-progress" id="readingProgress">
+            <h3 class="progress-title">Continue Reading</h3>
+            
+            <div class="progress-item" data-comic="solo-leveling" data-chapter="179">
+                <div class="progress-item-info">
+                    <h4>Solo Leveling - Chapter 179</h4>
+                    <p>Read 2 days ago • Manhwa</p>
+                </div>
+                <button class="continue-btn" data-comic="solo-leveling">Continue</button>
+            </div>
+            
+            <div class="progress-item" data-comic="tower-of-god" data-chapter="152">
+                <div class="progress-item-info">
+                    <h4>Tower of God - Season 3 Episode 152</h4>
+                    <p>Read 1 week ago • Webtoon</p>
+                </div>
+                <button class="continue-btn" data-comic="tower-of-god">Continue</button>
+            </div>
+            
+            <div class="progress-item" data-comic="one-piece" data-chapter="1085">
+                <div class="progress-item-info">
+                    <h4>One Piece - Chapter 1085</h4>
+                    <p>Read 3 days ago • Manga</p>
+                </div>
+                <button class="continue-btn" data-comic="one-piece">Continue</button>
+            </div>
+        </div>
+
+        <!-- Recently Updated -->
+        <div class="section-header">
+            <h2 class="section-title">Recently Updated</h2>
+            <a href="#" class="view-all" id="viewAllRecent">View All <i class="fas fa-chevron-right"></i></a>
+        </div>
+        
+        <div class="comics-grid" id="comicsGrid">
+            <!-- Comic cards will be dynamically generated here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ComicVerse</h3>
+                    <p>The ultimate platform for comics, manga, manhua, manhwa, and webtoons. Read thousands of titles for free or support creators with premium content.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Explore</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-filter="all">All Comics</a></li>
+                        <li><a href="#" data-filter="manga">Manga</a></li>
+                        <li><a href="#" data-filter="manhwa">Manhwa</a></li>
+                        <li><a href="#" data-filter="manhua">Manhua</a></li>
+                        <li><a href="#" data-filter="webtoon">Webtoons</a></li>
+                        <li><a href="#" data-filter="comic">Western Comics</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Community</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" id="forumLink">Forums</a></li>
+                        <li><a href="#" id="discordLink">Discord</a></li>
+                        <li><a href="#" id="uploadGuidelines">Upload Guidelines</a></li>
+                        <li><a href="#" id="creatorProgram">Creator Program</a></li>
+                        <li><a href="#" id="supportLink">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" id="termsLink">Terms of Service</a></li>
+                        <li><a href="#" id="privacyLink">Privacy Policy</a></li>
+                        <li><a href="#" id="dmcaLink">DMCA</a></li>
+                        <li><a href="#" id="contentPolicy">Content Policy</a></li>
+                        <li><a href="#" id="contactLink">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 ComicVerse. All rights reserved. All comics are property of their respective owners.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reader Modal -->
+    <div class="reader-modal" id="readerModal">
+        <div class="reader-header">
+            <div>
+                <h3 id="readerTitle">Solo Leveling - Chapter 1</h3>
+                <p id="readerSubtitle">Manhwa • 25 pages</p>
+            </div>
+            <button class="close-reader" id="closeReader">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="reader-content" id="readerContent">
+            <!-- Reader pages will be dynamically inserted here -->
+        </div>
+        
+        <div class="reader-controls">
+            <button class="btn btn-outline" id="prevPage">
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <span id="pageIndicator">Page 1 of 25</span>
+            <button class="btn btn-outline" id="nextPage">
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" style="display: none;">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Action completed successfully!</span>
+    </div>
+
+    <script>
+        // ============================
+        // DATA MODELS & INITIALIZATION
+        // ============================
+        
+        // Sample comic database
+        const comicsDatabase = [
+            {
+                id: 'solo-leveling',
+                title: 'Solo Leveling',
+                author: 'Chugong, Dubu (Redice Studio)',
+                type: 'manhwa',
+                description: 'In a world where hunters battle monsters from gates to dungeons, Sung Jin-Woo is the weakest of them all. But after a near-death experience in a hidden dungeon, he gains a mysterious power that allows him to level up.',
+                rating: 4.9,
+                ratingCount: 245000,
+                views: 12500000,
+                chapters: 179,
+                lastUpdated: '2023-11-15',
+                cover: 'https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
+                genres: ['Action', 'Fantasy', 'Adventure', 'Supernatural'],
+                featured: true,
+                bookmarked: false
+            },
+            {
+                id: 'one-piece',
+                title: 'One Piece',
+                author: 'Eiichiro Oda',
+                type: 'manga',
+                description: 'Monkey D. Luffy sets off on an adventure to find the legendary treasure One Piece and become the Pirate King.',
+                rating: 4.8,
+                ratingCount: 350000,
+                views: 18500000,
+                chapters: 1085,
+                lastUpdated: '2023-11-20',
+                cover: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                genres: ['Adventure', 'Fantasy', 'Action', 'Comedy'],
+                featured: false,
+                bookmarked: true
+            },
+            {
+                id: 'tower-of-god',
+                title: 'Tower of God',
+                author: 'SIU',
+                type: 'webtoon',
+                description: 'Twenty-Fifth Bam enters the Tower in search of his friend Rachel, encountering friends and foes in his climb to the top.',
+                rating: 4.7,
+                ratingCount: 180000,
+                views: 9800000,
+                chapters: 550,
+                lastUpdated: '2023-11-18',
+                cover: 'https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80',
+                genres: ['Fantasy', 'Mystery', 'Action', 'Drama'],
+                featured: false,
+                bookmarked: true
+            },
+            {
+                id: 'berserk',
+                title: 'Berserk',
+                author: 'Kentaro Miura',
+                type: 'manga',
+                description: 'Guts, a lone mercenary, travels the world in a constant internal struggle between pursuing his own ends and protecting those dear to him.',
+                rating: 4.9,
+                ratingCount: 220000,
+                views: 12500000,
+                chapters: 372,
+                lastUpdated: '2023-11-10',
+                cover: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                genres: ['Dark Fantasy', 'Horror', 'Action', 'Drama'],
+                featured: false,
+                bookmarked: false
+            },
+            {
+                id: 'versatile-mage',
+                title: 'Versatile Mage',
+                author: 'Chaos',
+                type: 'manhua',
+                description: 'Mo Fan wakes up in a familiar world that has vastly changed. His previous school is now a magic school encouraging students to become powerful magicians.',
+                rating: 4.5,
+                ratingCount: 120000,
+                views: 8500000,
+                chapters: 845,
+                lastUpdated: '2023-11-17',
+                cover: 'https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                genres: ['Fantasy', 'Magic', 'Action', 'School Life'],
+                featured: false,
+                bookmarked: false
+            },
+            {
+                id: 'batman',
+                title: 'Batman: The Killing Joke',
+                author: 'Alan Moore, Brian Bolland',
+                type: 'comic',
+                description: 'The Joker sets out to prove that one bad day can make anyone as insane as he is, targeting Commissioner Gordon and his daughter Barbara.',
+                rating: 4.8,
+                ratingCount: 95000,
+                views: 4500000,
+                chapters: 1,
+                lastUpdated: '2023-10-15',
+                cover: 'https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                genres: ['Superhero', 'Crime', 'Drama', 'Psychological'],
+                featured: false,
+                bookmarked: true
+            },
+            {
+                id: 'omniscient-reader',
+                title: 'Omniscient Reader',
+                author: 'sing N song, Sleepy-C',
+                type: 'webtoon',
+                description: 'Kim Dokja is the only reader of a webnovel that becomes reality. As the sole person who knows the story\'s end, he must use this knowledge to survive.',
+                rating: 4.8,
+                ratingCount: 150000,
+                views: 9200000,
+                chapters: 134,
+                lastUpdated: '2023-11-16',
+                cover: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                genres: ['Fantasy', 'Action', 'Drama', 'Adventure'],
+                featured: false,
+                bookmarked: false
+            },
+            {
+                id: 'naruto',
+                title: 'Naruto',
+                author: 'Masashi Kishimoto',
+                type: 'manga',
+                description: 'Naruto Uzumaki, a young ninja with a sealed demon fox within him, dreams of becoming the Hokage, the leader of his village.',
+                rating: 4.7,
+                ratingCount: 280000,
+                views: 16500000,
+                chapters: 700,
+                lastUpdated: '2023-10-30',
+                cover: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+                genres: ['Action', 'Adventure', 'Fantasy', 'Martial Arts'],
+                featured: false,
+                bookmarked: true
+            }
+        ];
+
+        // Sample chapter data for reader
+        const chapterData = {
+            'solo-leveling': {
+                title: 'Solo Leveling - Chapter 1: The Weakest Hunter',
+                pages: 25,
+                type: 'Manhwa',
+                pagesData: Array.from({length: 25}, (_, i) => 
+                    `https://images.unsplash.com/photo-1635805737707-575885ab0820?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&v=${i+1}`
+                )
+            },
+            'one-piece': {
+                title: 'One Piece - Chapter 1085: The Final Battle Begins',
+                pages: 22,
+                type: 'Manga',
+                pagesData: Array.from({length: 22}, (_, i) => 
+                    `https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&v=${i+1}`
+                )
+            },
+            'tower-of-god': {
+                title: 'Tower of God - Season 3 Episode 152: The Hidden Floor',
+                pages: 30,
+                type: 'Webtoon',
+                pagesData: Array.from({length: 30}, (_, i) => 
+                    `https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80&v=${i+1}`
+                )
+            }
+        };
+
+        // ============================
+        // DOM ELEMENTS
+        // ============================
+        
+        // UI Elements
+        const readerModal = document.getElementById('readerModal');
+        const closeReader = document.getElementById('closeReader');
+        const readerContent = document.getElementById('readerContent');
+        const readerTitle = document.getElementById('readerTitle');
+        const readerSubtitle = document.getElementById('readerSubtitle');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const prevPageBtn = document.getElementById('prevPage');
+        const nextPageBtn = document.getElementById('nextPage');
+        const comicsGrid = document.getElementById('comicsGrid');
+        const startReadingBtn = document.getElementById('startReadingBtn');
+        const bookmarkBtn = document.getElementById('bookmarkBtn');
+        const bookmarkText = document.getElementById('bookmarkText');
+        const searchInput = document.getElementById('searchInput');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const libraryBtn = document.getElementById('libraryBtn');
+        const viewAllRecent = document.getElementById('viewAllRecent');
+        const navMenu = document.getElementById('navMenu');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        
+        // Featured comic elements
+        const featuredImage = document.getElementById('featuredImage');
+        const featuredType = document.getElementById('featuredType');
+        const featuredTitle = document.getElementById('featuredTitle');
+        const featuredAuthor = document.getElementById('featuredAuthor');
+        const featuredDescription = document.getElementById('featuredDescription');
+        const featuredRating = document.getElementById('featuredRating');
+        const featuredViews = document.getElementById('featuredViews');
+        const featuredChapters = document.getElementById('featuredChapters');
+        
+        // User data
+        let userData = {
+            name: 'John Smith',
+            initials: 'JS',
+            isPremium: true,
+            library: ['one-piece', 'tower-of-god', 'batman', 'naruto']
+        };
+
+        // App state
+        let currentComic = null;
+        let currentPage = 1;
+        let totalPages = 0;
+        let currentFilter = 'all';
+        let isBookmarked = false;
+
+        // ============================
+        // UTILITY FUNCTIONS
+        // ============================
+        
+        // Format large numbers
+        function formatNumber(num) {
+            if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'k';
+            }
+            return num.toString();
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            toastMessage.textContent = message;
+            toast.style.backgroundColor = type === 'success' ? 'var(--secondary)' : 'var(--accent)';
+            toast.style.display = 'flex';
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Get type class and display name
+        function getTypeInfo(type) {
+            const typeMap = {
+                'manga': { class: 'manga', display: 'Manga', color: 'var(--manga)' },
+                'manhwa': { class: 'manhwa', display: 'Manhwa', color: 'var(--manhwa)' },
+                'manhua': { class: 'manhua', display: 'Manhua', color: 'var(--manhua)' },
+                'webtoon': { class: 'webtoon', display: 'Webtoon', color: 'var(--webtoon)' },
+                'comic': { class: 'comic', display: 'Comic', color: 'var(--comic)' }
+            };
+            
+            return typeMap[type] || { class: 'webtoon', display: 'Unknown', color: 'var(--secondary)' };
+        }
+
+        // ============================
+        // COMIC RENDERING FUNCTIONS
+        // ============================
+        
+        // Render comic cards to grid
+        function renderComics(comics = comicsDatabase) {
+            comicsGrid.innerHTML = '';
+            
+            comics.forEach(comic => {
+                const typeInfo = getTypeInfo(comic.type);
+                const isInLibrary = userData.library.includes(comic.id);
+                
+                const comicCard = document.createElement('div');
+                comicCard.className = 'comic-card';
+                comicCard.setAttribute('data-id', comic.id);
+                comicCard.setAttribute('data-type', comic.type);
+                
+                comicCard.innerHTML = `
+                    <div class="comic-cover">
+                        <img src="${comic.cover}" alt="${comic.title}" loading="lazy">
+                        <div class="comic-type ${typeInfo.class}">${typeInfo.display}</div>
+                        ${isInLibrary ? '<div class="comic-type manga" style="top: 45px; background-color: var(--secondary);"><i class="fas fa-bookmark"></i></div>' : ''}
+                    </div>
+                    <div class="comic-info">
+                        <h3 class="comic-title">${comic.title}</h3>
+                        <div class="comic-meta">
+                            <span>Chapter ${comic.chapters}</span>
+                            <span><i class="fas fa-star" style="color: var(--warning);"></i> ${comic.rating}</span>
+                        </div>
+                        <div class="comic-genres">
+                            ${comic.genres.slice(0, 3).map(genre => `<span class="genre-tag">${genre}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                comicsGrid.appendChild(comicCard);
+                
+                // Add click event to comic card
+                comicCard.addEventListener('click', () => openReader(comic.id));
+            });
+        }
+
+        // Update featured comic
+        function updateFeaturedComic(comicId = 'solo-leveling') {
+            const comic = comicsDatabase.find(c => c.id === comicId);
+            if (!comic) return;
+            
+            const typeInfo = getTypeInfo(comic.type);
+            isBookmarked = userData.library.includes(comic.id);
+            
+            // Update DOM elements
+            featuredImage.src = comic.cover;
+            featuredImage.alt = comic.title;
+            featuredType.textContent = typeInfo.display;
+            featuredType.className = `comic-type ${typeInfo.class}`;
+            featuredTitle.textContent = comic.title;
+            featuredAuthor.textContent = `By ${comic.author}`;
+            featuredDescription.textContent = comic.description;
+            featuredRating.textContent = `${comic.rating}/5 (${formatNumber(comic.ratingCount)} ratings)`;
+            featuredViews.textContent = `${formatNumber(comic.views)} reads`;
+            featuredChapters.textContent = `${comic.chapters} Chapters`;
+            
+            // Update bookmark button
+            bookmarkText.textContent = isBookmarked ? 'In Library' : 'Add to Library';
+            bookmarkBtn.innerHTML = isBookmarked ? 
+                '<i class="fas fa-bookmark"></i> In Library' : 
+                '<i class="fas fa-bookmark"></i> Add to Library';
+                
+            // Update start reading button
+            startReadingBtn.setAttribute('data-comic', comic.id);
+            
+            // Update bookmark button
+            bookmarkBtn.setAttribute('data-comic', comic.id);
+        }
+
+        // ============================
+        // READER FUNCTIONS
+        // ============================
+        
+        // Open reader for a comic
+        function openReader(comicId, chapter = 1) {
+            if (!chapterData[comicId]) {
+                showToast(`Chapter data not available for ${comicId}`, 'error');
+                return;
+            }
+            
+            currentComic = chapterData[comicId];
+            currentPage = 1;
+            totalPages = currentComic.pages;
+            
+            // Update reader info
+            readerTitle.textContent = currentComic.title;
+            readerSubtitle.textContent = `${currentComic.type} • ${totalPages} pages`;
+            
+            // Load pages
+            loadPages();
+            
+            // Show modal
+            readerModal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Update URL without reloading
+            history.pushState({ reader: true, comicId }, '', `#reader=${comicId}`);
+        }
+
+        // Load pages into reader
+        function loadPages() {
+            readerContent.innerHTML = '';
+            
+            // Create loading indicator
+            const loadingDiv = document.createElement('div');
+            loadingDiv.style.padding = '50px';
+            loadingDiv.style.textAlign = 'center';
+            loadingDiv.innerHTML = `
+                <div class="spinner" style="width: 40px; height: 40px; margin: 20px auto;"></div>
+                <p>Loading pages...</p>
+            `;
+            readerContent.appendChild(loadingDiv);
+            
+            // Simulate loading delay
+            setTimeout(() => {
+                readerContent.innerHTML = '';
+                
+                // Load current page
+                const pageDiv = document.createElement('div');
+                pageDiv.className = 'reader-page';
+                
+                const pageImg = document.createElement('img');
+                pageImg.src = currentComic.pagesData[currentPage - 1];
+                pageImg.alt = `Page ${currentPage}`;
+                pageImg.loading = 'lazy';
+                
+                pageDiv.appendChild(pageImg);
+                readerContent.appendChild(pageDiv);
+                
+                updatePageIndicator();
+            }, 500);
+        }
+
+        // Update page indicator
+        function updatePageIndicator() {
+            pageIndicator.textContent = `Page ${currentPage} of ${totalPages}`;
+            
+            // Update button states
+            prevPageBtn.disabled = currentPage <= 1;
+            nextPageBtn.disabled = currentPage >= totalPages;
+        }
+
+        // ============================
+        // EVENT LISTENERS
+        // ============================
+        
+        // Initialize the app
+        function initApp() {
+            // Render comics
+            renderComics();
+            
+            // Update featured comic
+            updateFeaturedComic();
+            
+            // Update user info
+            document.getElementById('userAvatar').textContent = userData.initials;
+            document.getElementById('userName').textContent = userData.name;
+            
+            if (userData.isPremium) {
+                document.getElementById('userAvatar').style.background = 'linear-gradient(45deg, #ffd700, #ff6b6b)';
+            }
+            
+            // Set current year in footer
+            document.querySelector('.copyright p').innerHTML = `&copy; ${new Date().getFullYear()} ComicVerse. All rights reserved. All comics are property of their respective owners.`;
+        }
+
+        // Navigation filtering
+        navMenu.addEventListener('click', function(e) {
+            e.preventDefault();
+            const link = e.target.closest('.nav-link');
+            if (!link) return;
+            
+            // Update active state
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+            link.classList.add('active');
+            
+            // Get filter/sort type
+            const filter = link.getAttribute('data-filter');
+            const sort = link.getAttribute('data-sort');
+            
+            if (filter) {
+                currentFilter = filter;
+                let filteredComics;
+                
+                if (filter === 'all') {
+                    filteredComics = comicsDatabase;
+                } else {
+                    filteredComics = comicsDatabase.filter(comic => comic.type === filter);
+                }
+                
+                renderComics(filteredComics);
+                showToast(`Showing ${filter === 'all' ? 'all comics' : filter}`);
+            } else if (sort === 'popular') {
+                const sortedComics = [...comicsDatabase].sort((a, b) => b.views - a.views);
+                renderComics(sortedComics);
+                showToast('Sorted by popularity');
+            } else if (sort === 'recent') {
+                const sortedComics = [...comicsDatabase].sort((a, b) => 
+                    new Date(b.lastUpdated) - new Date(a.lastUpdated)
+                );
+                renderComics(sortedComics);
+                showToast('Sorted by recent updates');
+            }
+        });
+
+        // Start reading button
+        startReadingBtn.addEventListener('click', function() {
+            const comicId = this.getAttribute('data-comic');
+            openReader(comicId);
+        });
+
+        // Bookmark button
+        bookmarkBtn.addEventListener('click', function() {
+            const comicId = this.getAttribute('data-comic');
+            const comicIndex = userData.library.indexOf(comicId);
+            
+            if (comicIndex === -1) {
+                // Add to library
+                userData.library.push(comicId);
+                isBookmarked = true;
+                bookmarkText.textContent = 'In Library';
+                bookmarkBtn.innerHTML = '<i class="fas fa-bookmark"></i> In Library';
+                showToast('Added to your library');
+            } else {
+                // Remove from library
+                userData.library.splice(comicIndex, 1);
+                isBookmarked = false;
+                bookmarkText.textContent = 'Add to Library';
+                bookmarkBtn.innerHTML = '<i class="fas fa-bookmark"></i> Add to Library';
+                showToast('Removed from your library');
+            }
+            
+            // Update comic cards to reflect library status
+            renderComics(currentFilter === 'all' ? comicsDatabase : 
+                comicsDatabase.filter(comic => comic.type === currentFilter));
+        });
+
+        // Continue reading buttons
+        document.querySelectorAll('.continue-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const comicId = this.getAttribute('data-comic');
+                openReader(comicId);
+            });
+        });
+
+        // Search functionality
+        searchInput.addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                const query = this.value.trim().toLowerCase();
+                if (query.length === 0) {
+                    renderComics(comicsDatabase);
+                    showToast('Showing all comics');
+                    return;
+                }
+                
+                const filteredComics = comicsDatabase.filter(comic => 
+                    comic.title.toLowerCase().includes(query) ||
+                    comic.author.toLowerCase().includes(query) ||
+                    comic.genres.some(genre => genre.toLowerCase().includes(query))
+                );
+                
+                if (filteredComics.length > 0) {
+                    renderComics(filteredComics);
+                    showToast(`Found ${filteredComics.length} comics matching "${query}"`);
+                } else {
+                    renderComics([]);
+                    showToast(`No comics found matching "${query}"`, 'error');
+                }
+                
+                this.value = '';
+            }
+        });
+
+        // Upload button
+        uploadBtn.addEventListener('click', function() {
+            showToast('Upload feature coming soon!');
+        });
+
+        // Library button
+        libraryBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const libraryComics = comicsDatabase.filter(comic => 
+                userData.library.includes(comic.id)
+            );
+            
+            if (libraryComics.length > 0) {
+                renderComics(libraryComics);
+                showToast(`Showing ${libraryComics.length} comics from your library`);
+            } else {
+                showToast('Your library is empty. Add some comics!', 'error');
+            }
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+            this.classList.add('active');
+        });
+
+        // View All button
+        viewAllRecent.addEventListener('click', function(e) {
+            e.preventDefault();
+            const sortedComics = [...comicsDatabase].sort((a, b) => 
+                new Date(b.lastUpdated) - new Date(a.lastUpdated)
+            );
+            renderComics(sortedComics);
+            showToast('Showing all recently updated comics');
+        });
+
+        // Reader controls
+        closeReader.addEventListener('click', function() {
+            readerModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            history.back();
+        });
+
+        prevPageBtn.addEventListener('click', function() {
+            if (currentPage > 1) {
+                currentPage--;
+                loadPages();
+            }
+        });
+
+        nextPageBtn.addEventListener('click', function() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                loadPages();
+            }
+        });
+
+        // Close modal when clicking outside
+        readerModal.addEventListener('click', function(e) {
+            if (e.target === readerModal) {
+                readerModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                history.back();
+            }
+        });
+
+        // Keyboard navigation in reader
+        document.addEventListener('keydown', function(e) {
+            if (readerModal.style.display !== 'block') return;
+            
+            if (e.key === 'Escape') {
+                readerModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                history.back();
+            } else if (e.key === 'ArrowLeft' && currentPage > 1) {
+                currentPage--;
+                loadPages();
+            } else if (e.key === 'ArrowRight' && currentPage < totalPages) {
+                currentPage++;
+                loadPages();
+            }
+        });
+
+        // Footer links
+        document.querySelectorAll('.footer-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const filter = this.getAttribute('data-filter');
+                if (filter) {
+                    // Trigger filter
+                    const navLink = document.querySelector(`.nav-link[data-filter="${filter}"]`);
+                    if (navLink) navLink.click();
+                } else {
+                    const linkId = this.id;
+                    showToast(`${linkId.replace('Link', '').replace(/([A-Z])/g, ' $1').trim()} feature coming soon!`);
+                }
+            });
+        });
+
+        // ============================
+        // INITIALIZE APP
+        // ============================
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+        
+        // Handle browser back button for reader
+        window.addEventListener('popstate', function(e) {
+            if (readerModal.style.display === 'block') {
+                readerModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
